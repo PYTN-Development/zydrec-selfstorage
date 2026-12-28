@@ -23,7 +23,6 @@ ensure zydrec-selfstorage
 
 - Renamed all custom MLO assets to use the `zydrec_` prefix.
 - Added unique interiors to all 13 garages.
-- Fixed floating and clipping props.
 - Swapped three pairs of garage numbers for a more logical sequence.
 
 **Upgrading?** Update your housing labels and door lock names for **2 ↔ 3**, **8 ↔ 9** and **10 ↔ 11**. Keep existing rentals and stashes tied to the same doors.
