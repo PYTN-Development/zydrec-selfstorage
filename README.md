@@ -3,9 +3,9 @@
 A FiveM MLO under the Olympic Freeway in Los Santos, with 13 individually furnished garages, maintenance rooms and electrical rooms.
 
 **Zydrec** · Original creator · [Original map](https://github.com/Zydrec/ff-selfstorage) · [Showcase](https://youtu.be/Tfl79VyeTiw) · [Discord](https://discord.gg/kp5C6J47vj)<br>
-**PYTN** · Fork author and maintainer · [discord.gg/pytn](https://discord.gg/pytn)
+**PYTN** · Fork author and maintainer · [Discord](https://discord.gg/pytn)
 
-![Preview of all 13 furnished garages](docs/garage-units.jpg)
+![All 13 furnished garages, the maintenance room and the electrical room](storage-units.jpg)
 
 ## Installation
 
