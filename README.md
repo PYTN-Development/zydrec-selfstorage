@@ -1,27 +1,32 @@
-**Vinewood Self Storage**
+# Vinewood Self Storage
 
-Vinewood Self Storage is located right under the Olympic Freeway in Los Santos, featuring 16 storage units along with 3 electrical rooms and 2 maintenance rooms. Whether you're building out a heist, creating custom storage systems, or just looking to add more life to your city, this interior fits a wide range of RP scenarios.
+A FiveM MLO under the Olympic Freeway in Los Santos, with 13 individually furnished garages, maintenance rooms and electrical rooms.
 
-**Links:**  
-[Discord](http://discord.gg/kp5C6J47vj)  
-Preview Images: [https://ibb.co/album/mNDfsX](https://ibb.co/album/mNDfsX)  
-Youtube Preview: [https://youtu.be/Tfl79VyeTiw](https://youtu.be/Tfl79VyeTiw)
+**Zydrec** · Original creator · [Original map](https://github.com/Zydrec/ff-selfstorage) · [Showcase](https://youtu.be/Tfl79VyeTiw) · [Discord](https://discord.gg/kp5C6J47vj)<br>
+**PYTN** · Fork author and maintainer · [discord.gg/pytn](https://discord.gg/pytn)
 
-**Includes**  
-3 interior types: Storage Units, Electrical Rooms & Maintenance Rooms  
-16 total storage units  
-Editable `.ytd` textures  
-Unescrowed exterior files
+![Preview of all 13 furnished garages](docs/garage-units.jpg)
 
-* * *
+## Installation
 
-**Installation**  
-1\. Go to the [Cfx Portal](https://portal.cfx.re/), navigate to **Purchased Assets**, and download the package.  
-2\. Drag and drop the files into your `resources` folder.  
-3\. Add the following to your `server.cfg`:  
-`ensure ff-selfstorage`  
-`ensure ff-mapdata`  
-4\. Start your server.
+1. Download and extract the repository ZIP.
+2. Copy the `zydrec-selfstorage` folder containing `fxmanifest.lua` into your server's `resources` folder.
+3. Disable any previous version and add this line to `server.cfg`.
 
-**Note:**  
-This resource is obfuscated using the **Cfx Escrow** system. Only the exterior files and texture files (`.ytd`) are unescrowed and available for editing.
+```cfg
+ensure zydrec-selfstorage
+```
+
+## Updates
+
+### 1.3.0
+
+- Added 13 unique garage layouts using standard GTA V props.
+- Fixed floating and clipping props.
+- Renumbered three pairs of garages to match the signs and YMAP filenames.
+
+**Upgrading?** Update your housing labels and door lock names for **2 ↔ 3**, **8 ↔ 9** and **10 ↔ 11**. Keep existing rentals and stashes tied to the same doors.
+
+## License
+
+Free to use, modify and share for FiveM with credit to **Zydrec**. No resale or inclusion in paid products or asset packs. See the [license](license.md).
