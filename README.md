@@ -21,9 +21,10 @@ ensure zydrec-selfstorage
 
 ### 1.3.0
 
-- Added 13 unique garage layouts using standard GTA V props.
+- Renamed all custom MLO assets to use the `zydrec_` prefix.
+- Added unique interiors to all 13 garages.
 - Fixed floating and clipping props.
-- Renumbered three pairs of garages to match the signs and YMAP filenames.
+- Swapped three pairs of garage numbers for a more logical sequence.
 
 **Upgrading?** Update your housing labels and door lock names for **2 ↔ 3**, **8 ↔ 9** and **10 ↔ 11**. Keep existing rentals and stashes tied to the same doors.
 
