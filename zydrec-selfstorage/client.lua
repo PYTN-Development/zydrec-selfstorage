@@ -1,5 +1,10 @@
+if type(Config) ~= 'table' then
+    print('[zydrec-selfstorage] Missing Config table. Transfer your settings to the new config.lua.')
+    return
+end
+
 -- Keep one active placement per location.
-local variants = { empty = 'bare', basic = 'basic', full = 'milo' }
+local variants = { disabled = 'static', empty = 'bare', basic = 'basic', full = 'milo' }
 local selected = {}
 
 -- Cover the storage yard, roofs and east-facing units below the tram tracks.
@@ -14,15 +19,17 @@ AddEventHandler('populationPedCreating', function(x, y, z)
     end
 end)
 
+local function loadPlacement(name)
+    RequestIpl(name)
+    selected[#selected + 1] = name
+end
+
 local function selectPlacement(group, index, prefix, suffix)
-    local settings = StorageEntitySets and StorageEntitySets[group]
+    local settings = Config[group]
     local mode = type(settings) == 'table' and settings[index]
 
-    -- Preserve layouts when an older config is restored after an upgrade.
-    if mode == 'unfurnished' then mode = 'empty' end
-    if mode == 'furnished' then mode = 'full' end
     if not variants[mode] then
-        print(('[zydrec-selfstorage] Invalid config.lua value for %s[%d]. Using full.'):format(group, index))
+        print(('[zydrec-selfstorage] Invalid config.lua value for Config.%s[%d]. Using full.'):format(group, index))
         mode = 'full'
     end
 
@@ -34,9 +41,7 @@ local function selectPlacement(group, index, prefix, suffix)
         end
     end
 
-    local chosen = base .. variants[mode] .. '_' .. suffix
-    RequestIpl(chosen)
-    selected[#selected + 1] = chosen
+    loadPlacement(base .. variants[mode] .. '_' .. suffix)
 end
 
 CreateThread(function()
@@ -45,14 +50,21 @@ CreateThread(function()
     -- Each client blocks pedestrian scenarios locally and leaves vehicles alone.
     scenarioBlock = AddScenarioBlockingArea(minX, minY, minZ, maxX, maxY, maxZ, false, true, true, false)
 
+    local roof = 'zydrec_selfstorage_roof_access'
+    if Config.RoofAccess == false then
+        if IsIplActive(roof) then RemoveIpl(roof) end
+    else
+        loadPlacement(roof)
+    end
+
     for index = 1, 16 do
-        selectPlacement('garages', index, '', ('%02d'):format(index))
+        selectPlacement('Garages', index, '', ('%02d'):format(index))
     end
     for index = 1, 3 do
-        selectPlacement('maintenance', index, 'maint_', index)
+        selectPlacement('Maintenance', index, 'maint_', index)
     end
     for index = 1, 3 do
-        selectPlacement('electrical', index, 'elec_', index)
+        selectPlacement('Electrical', index, 'elec_', index)
     end
 end)
 
