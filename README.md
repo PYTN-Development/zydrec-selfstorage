@@ -2,8 +2,8 @@
 
 A FiveM MLO under the Olympic Freeway in Los Santos. Choose `empty`, `basic` or `full` independently for each of the 16 garages, 3 maintenance rooms and 3 electrical rooms.
 
-**Zydrec** · Original creator · [Original map](https://github.com/Zydrec/ff-selfstorage) · [Showcase](https://youtu.be/Tfl79VyeTiw) · [Discord](https://discord.gg/kp5C6J47vj)<br>
-**PYTN** · Fork author and maintainer · [Discord](https://discord.gg/pytn)
+**Zydrec** · Original creator · [Original map](https://github.com/Zydrec/ff-selfstorage) · [Discord](https://discord.gg/kp5C6J47vj)<br>
+**PYTN** · Fork author and maintainer · [Showcase](https://medal.tv/games/gta-v/clips/1C3C9o77kG6jGk9iVeZ?invite=cr-MSxsRzQsMjQwMDgzNjc) · [Discord](https://discord.gg/pytn)
 
 [View the floor plan](storage-units-map.jpg) to find all 22 entrances. Maintenance rooms 2 and 3 are on either side of garage 13.
 
@@ -33,11 +33,9 @@ For example, set `[3] = 'basic',` under `garages` to give garage 3 just the shel
 
 Use the numbers on the garage signs to match each door to its configuration entry. Garages 14, 15 and 16 run north to south along the east side. The `empty` layout keeps the doors and ceiling lights in place and leaves the space free of furniture and loose props.
 
-When upgrading, replace the entire resource so the client scripts and stream files match.
-
 ## Updates
 
-### 1.4.0
+### 2.0.0
 
 - Added unique interiors to garages 14, 15 and 16.
 - Added a 3rd maintenance room beside garage 13.
@@ -47,8 +45,12 @@ When upgrading, replace the entire resource so the client scripts and stream fil
 - Added a roof ladder beside garage 7.
 - Added a wooden footbridge between the two rooftops.
 - Added a ladder from each rooftop to the tram tracks.
+- Blocked ambient NPC spawns throughout the storage facility.
+- Added a server console notice when a newer version is available on GitHub.
 
 *Maintenance and electrical door model names now end in `_1`, `_2` or `_3` to match the room numbers.*
+
+**Upgrading?** Replace the entire resource so the client scripts and stream files match.
 
 ### 1.3.0
 
