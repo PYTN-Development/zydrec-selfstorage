@@ -2,6 +2,18 @@
 local variants = { empty = 'bare', basic = 'basic', full = 'milo' }
 local selected = {}
 
+-- Cover the storage yard, roofs and east-facing units below the tram tracks.
+local minX, minY, minZ = -86.0, -1258.0, 24.5
+local maxX, maxY, maxZ = -35.5, -1189.0, 34.8
+local scenarioBlock
+
+-- Random pedestrians can also spawn away from fixed scenario points.
+AddEventHandler('populationPedCreating', function(x, y, z)
+    if x >= minX and x <= maxX and y >= minY and y <= maxY and z >= minZ and z <= maxZ then
+        CancelEvent()
+    end
+end)
+
 local function selectPlacement(group, index, prefix, suffix)
     local settings = StorageEntitySets and StorageEntitySets[group]
     local mode = type(settings) == 'table' and settings[index]
@@ -30,6 +42,9 @@ end
 CreateThread(function()
     while not NetworkIsSessionStarted() do Wait(250) end
 
+    -- Each client blocks pedestrian scenarios locally and leaves vehicles alone.
+    scenarioBlock = AddScenarioBlockingArea(minX, minY, minZ, maxX, maxY, maxZ, false, true, true, false)
+
     for index = 1, 16 do
         selectPlacement('garages', index, '', ('%02d'):format(index))
     end
@@ -43,6 +58,10 @@ end)
 
 AddEventHandler('onResourceStop', function(resource)
     if resource ~= GetCurrentResourceName() then return end
+    if scenarioBlock and scenarioBlock >= 0 then
+        RemoveScenarioBlockingArea(scenarioBlock, false)
+        scenarioBlock = nil
+    end
     for _, name in ipairs(selected) do
         RemoveIpl(name)
     end
