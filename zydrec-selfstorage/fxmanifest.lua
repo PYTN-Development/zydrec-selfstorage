@@ -3,7 +3,7 @@ games {'gta5'}
 this_is_a_map 'yes'
 
 author 'Zydrec (original creator) & PYTN (fork author and maintainer)'
-version '2.1.0'
+version '3.0.0'
 description 'Vinewood Self Storage'
 
 shared_script 'config.lua'
