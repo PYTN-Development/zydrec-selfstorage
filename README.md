@@ -1,43 +1,55 @@
 # Vinewood Self Storage
 
-A FiveM MLO under the Olympic Freeway in Los Santos. Choose `disabled`, `empty`, `basic` or `full` independently for each of the 16 garages, 3 maintenance rooms and 3 electrical rooms.
+A FiveM MLO under the Olympic Freeway in Los Santos. Customize each of the 16 garages, 3 maintenance rooms and 3 electrical rooms.
+
+Each unit has its own lighting and a wall switch near the entrance. A wooden footbridge connects the rooftops. One ladder leads up from the yard beside garage 7, and two more connect the roofs to the tram tracks.
 
 **Zydrec** · Original creator · [Original map](https://github.com/Zydrec/ff-selfstorage) · [Discord](https://discord.gg/kp5C6J47vj)<br>
 **PYTN** · Fork author and maintainer · [Showcase](https://medal.tv/games/gta-v/clips/1C3C9o77kG6jGk9iVeZ?invite=cr-MSxsRzQsMjQwMDgzNjc) · [Discord](https://discord.gg/pytn)
 
-[View the floor plan](storage-units-map.jpg) to find all 22 entrances. Maintenance rooms 2 and 3 are on either side of garage 13.
+[Installation](#installation) · [Floor plan](storage-units-map.jpg) · [Documentation](DOCS.md) · [Changelog](#changelog) · [License](license.md)
+
+## Installation
+
+1. Download the `.zip` file and extract it.
+2. Drag the `zydrec-selfstorage` folder into your server's `resources` folder.
+3. Open `server.cfg` and add this line before any scripts that use the map.
+
+   ```cfg
+   ensure zydrec-selfstorage
+   ```
+
+4. Save `server.cfg` and start your server.
+
+You can change the room layouts, lighting, roof access and NPC spawns in [config.lua](zydrec-selfstorage/config.lua).
 
 ## Layout previews
 
-Each garage has a unique `full` layout. The fourth row shows garages 13–16, including the surf gear, TV and audio repair shop, and table tennis room on the east side.
+Each garage can use any of the 16 furnished layouts below. Several garages can share the same layout while keeping their own doors and numbers.
 
 [![Full layouts for garages 01–16, with furnished maintenance and electrical rooms below](storage-units-full.jpg)](storage-units-full.jpg)
 
-All 16 garages share the same layout in each of the two modes below. Select any Blender preview to view it at full size.
+Garages, maintenance rooms and electrical rooms also come in basic and empty layouts.
 
 | Basic | Empty |
 | --- | --- |
 | [![Garage with the stocked shelf, maintenance room with a workbench and electrical room with panels and a desk](storage-units-basic.jpg)](storage-units-basic.jpg) | [![Garage, maintenance room and electrical room without furniture or loose props](storage-units-empty.jpg)](storage-units-empty.jpg) |
 
-## Installation
+## Changelog
 
-1. Download and extract the repository ZIP.
-2. Copy the `zydrec-selfstorage` folder containing `fxmanifest.lua` into your server's `resources` folder.
-3. Disable any previous version. In `server.cfg`, place the map before scripts that depend on its interiors.
+### 3.0.0
 
-## Room settings
-
-Edit [config.lua](zydrec-selfstorage/config.lua) to choose a layout for each location. The `basic` layout keeps the original stocked shelf in garages, the workbench and empty shelves in maintenance rooms, and electrical panels, a switch, outlets and a desk in electrical rooms.
-
-Set an entry to `'disabled'` to replace the entire interior with a fixed, closed door. For example, `[3] = 'disabled',` under `Config.Garages` closes garage 3. The same setting works under `Config.Maintenance` and `Config.Electrical`. Each group has its own numbering.
-
-Use the numbers on the garage signs to match each door to its configuration entry. Garages 14, 15 and 16 run north to south along the east side. The `empty` layout keeps the doors and ceiling lights in place and leaves the space free of furniture and loose props.
-
-## Roof access
-
-Set `Config.RoofAccess = false` in [config.lua](zydrec-selfstorage/config.lua) to remove the footbridge, the ladder beside garage 7 and both ladders to the tram tracks. Set it to `true` (the default) to restore all four together.
-
-## Updates
+- Added a choice of 16 furnished layouts per garage.
+- Reduced interior YMAPs to one per room.
+- Removed the `disabled` layout to avoid 22 extra YMAPs for fixed doors.
+- Added separate toggles for the footbridge and each ladder.
+- Made NPC spawn blocking optional.
+- Added on/off lighting per garage and room.
+- Added a single wall switch to each garage and room.
+- Added synced lighting exports.
+- Adjusted character lighting at doorways.
+- Improved room detection on spawn and in first person.
+- Removed duplicate outdoor lights.
 
 ### 2.1.0
 
@@ -47,8 +59,6 @@ Set `Config.RoofAccess = false` in [config.lua](zydrec-selfstorage/config.lua) t
 - Corrected garage boundaries.
 - Reorganized `config.lua`.
 - Organized `stream/` by file type.
-
-**Upgrading from 2.0.0?** Replace the entire resource and transfer your settings to the new `config.lua`.
 
 ### 2.0.0
 
@@ -62,16 +72,8 @@ Set `Config.RoofAccess = false` in [config.lua](zydrec-selfstorage/config.lua) t
 - Blocked ambient NPC spawns across the facility.
 - Added update notifications to the server console.
 
-**Upgrading from 1.3.0?** Replace the entire resource. Update any door lock references to the new maintenance and electrical door models ending in `_1`, `_2` or `_3`.
-
 ### 1.3.0
 
 - Added unique interiors to garages 1–13.
 - Swapped three pairs of garage numbers.
 - Added the `zydrec_` prefix to custom MLO assets.
-
-**Upgrading?** Swap housing labels and door lock names for **2 ↔ 3**, **8 ↔ 9** and **10 ↔ 11**. Keep rentals and stashes tied to their original doors.
-
-## License
-
-Free to use, modify and share for FiveM with credit to **Zydrec**. No resale or inclusion in paid products or asset packs. See the [license](license.md).

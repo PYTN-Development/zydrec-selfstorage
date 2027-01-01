@@ -6,9 +6,11 @@ author 'Zydrec (original creator) & PYTN (fork author and maintainer)'
 version '2.1.0'
 description 'Vinewood Self Storage'
 
-server_script 'version_check.lua'
+shared_script 'config.lua'
 
-client_scripts {
-    'config.lua',
-    'client.lua'
+server_scripts {
+    'server.lua',
+    'version_check.lua'
 }
+
+client_script 'client.lua'
